@@ -1,0 +1,58 @@
+1. POLICY COMPARISON  (5 training seeds x 3000 days; 500 test days; mean ± 95% CI)
+Policy                             Reward/day     Profit $/day    Walkout %  Wait min Avg disc %
+Never discount                  -1813 ±   46      5972 ±  11     14.2 ± 0.1      33.4        0.0
+Always 20%                      -2189 ±   42      4987 ±  10     13.2 ± 0.1      32.0       20.0
+Rule: 25% when 8+ orders wait    -1958 ±   46      5538 ±  14     13.6 ± 0.1      32.6        8.3
+Q-learning (all seeds)          -2021 ±   20      5461 ±   6     13.5 ± 0.0      32.6        9.9
+SARSA (all seeds)               -2031 ±   20      5504 ±   6     13.6 ± 0.0      32.6        9.5
+Q(lambda) (all seeds)           -1969 ±   20      5521 ±   7     13.6 ± 0.0      32.6        8.4
+
+   Paired difference vs Always 20% (agent minus Always 20%, same test days; 95% CI)
+   Agent        Seed      Reward diff    Profit diff $   Walkout diff pts  States    Train reward first->last 100 days
+   Q-learning      1      264 ±   62       517 ±   14       0.29 ± 0.13      141          -2168 ->    -2123
+   Q-learning      2      191 ±   59       465 ±   15       0.26 ± 0.12      135          -2136 ->    -1990
+   Q-learning      3       51 ±   58       342 ±   14       0.33 ± 0.12      134          -2075 ->    -2114
+   Q-learning      4      164 ±   63       530 ±   14       0.35 ± 0.12      139          -2143 ->    -2087
+   Q-learning      5      171 ±   57       513 ±   14       0.40 ± 0.12      138          -2214 ->    -1986
+   Q-learning   mean over seeds    168; better than Always 20% in 5 of 5 seeds
+   SARSA           1      179 ±   57       454 ±   16       0.27 ± 0.12      135          -2200 ->    -2057
+   SARSA           2      181 ±   60       523 ±   15       0.35 ± 0.13      136          -2143 ->    -2098
+   SARSA           3      159 ±   62       548 ±   14       0.44 ± 0.13      137          -2087 ->    -2093
+   SARSA           4       71 ±   58       425 ±   14       0.31 ± 0.12      135          -2136 ->    -2096
+   SARSA           5      202 ±   61       633 ±   14       0.59 ± 0.13      135          -2216 ->    -2069
+   SARSA        mean over seeds    158; better than Always 20% in 5 of 5 seeds
+   Q(lambda)       1      195 ±   62       400 ±   18       0.23 ± 0.13      136          -2194 ->    -2076
+   Q(lambda)       2      287 ±   60       717 ±   15       0.69 ± 0.13      135          -2144 ->    -1930
+   Q(lambda)       3      149 ±   58       457 ±   13       0.32 ± 0.12      133          -2083 ->    -2006
+   Q(lambda)       4      230 ±   60       586 ±   14       0.42 ± 0.12      137          -2155 ->    -1922
+   Q(lambda)       5      239 ±   59       511 ±   15       0.29 ± 0.13      132          -2188 ->    -1954
+   Q(lambda)    mean over seeds    220; better than Always 20% in 5 of 5 seeds
+
+   Paired difference vs Never discount (agent minus Never discount, same test days; 95% CI)
+   Agent        Seed      Reward diff    Profit diff $   Walkout diff pts  States    Train reward first->last 100 days
+   Q-learning      1     -112 ±   58      -468 ±   13      -0.69 ± 0.12      141          -2168 ->    -2123
+   Q-learning      2     -185 ±   60      -520 ±   13      -0.72 ± 0.12      135          -2136 ->    -1990
+   Q-learning      3     -325 ±   59      -643 ±   16      -0.66 ± 0.12      134          -2075 ->    -2114
+   Q-learning      4     -212 ±   62      -455 ±   13      -0.63 ± 0.12      139          -2143 ->    -2087
+   Q-learning      5     -205 ±   58      -472 ±   12      -0.58 ± 0.12      138          -2214 ->    -1986
+   Q-learning   mean over seeds   -208; better than Never discount in 0 of 5 seeds
+   SARSA           1     -197 ±   59      -531 ±   14      -0.71 ± 0.12      135          -2200 ->    -2057
+   SARSA           2     -195 ±   61      -462 ±   15      -0.64 ± 0.12      136          -2143 ->    -2098
+   SARSA           3     -218 ±   63      -437 ±   15      -0.54 ± 0.13      137          -2087 ->    -2093
+   SARSA           4     -305 ±   57      -560 ±   14      -0.67 ± 0.12      135          -2136 ->    -2096
+   SARSA           5     -174 ±   60      -352 ±   15      -0.40 ± 0.12      135          -2216 ->    -2069
+   SARSA        mean over seeds   -218; better than Never discount in 0 of 5 seeds
+   Q(lambda)       1     -181 ±   59      -585 ±   16      -0.75 ± 0.12      136          -2194 ->    -2076
+   Q(lambda)       2      -89 ±   49      -268 ±   13      -0.30 ± 0.10      135          -2144 ->    -1930
+   Q(lambda)       3     -227 ±   61      -528 ±   14      -0.67 ± 0.12      133          -2083 ->    -2006
+   Q(lambda)       4     -147 ±   57      -399 ±   13      -0.56 ± 0.12      137          -2155 ->    -1922
+   Q(lambda)       5     -137 ±   60      -474 ±   14      -0.70 ± 0.12      132          -2188 ->    -1954
+   Q(lambda)    mean over seeds   -156; better than Never discount in 0 of 5 seeds
+
+2. SATISFACTION-WEIGHT SWEEP  (Q-learning, 2 seeds x 3000 days; 250 test days; walkout penalty fixed at $25)
+   Weight w  Avg discount %  Profit $/day  Walkout %  Wait min  Rating
+          0             7.9          5623       13.8      32.8    2.90
+          4             7.2          5631       13.8      32.8    2.90
+          8             9.0          5480       13.5      32.5    2.93
+         16            11.8          5403       13.5      32.5    2.93
+         32            13.1          5320       13.4      32.5    2.93
