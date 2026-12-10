@@ -67,6 +67,7 @@ python3 experiments.py --quick
   intervals.
 - Retrains Q-learning with satisfaction weights w = 0, 4, 8, 16 and 32.
 - Prints everything and saves it to `results.txt`.
+- results go to results.txt and printed tables go to terminal. We have no plots.
 
 The runs use fixed seeds, so `python3 experiments.py` reproduces `results.txt`.
 
